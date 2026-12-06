@@ -2,6 +2,7 @@ import React, { FormEvent, useCallback, useEffect, useMemo, useState } from 'rea
 import { createClient, type Session } from '@supabase/supabase-js';
 import logoWhite from './assets/logo-white.png';
 import './Dashboard.css';
+import { SupportPanel, useSupportPending } from './SupportPanel';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim();
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
@@ -408,7 +409,7 @@ const pageMeta: Record<PageKey, { title: string; subtitle: string }> = {
   functions: { title: 'Funções', subtitle: 'Gerencie as funções vinculadas a cada ofício.' },
   posts: { title: 'Postagens', subtitle: 'Revise, edite ou remova publicações da plataforma.' },
   complaints: { title: 'Denúncias', subtitle: 'Central de moderação e acompanhamento de denúncias.' },
-  support: { title: 'Mensagens de suporte', subtitle: 'Acompanhe as conversas direcionadas à equipe de suporte.' },
+  support: { title: 'Suporte', subtitle: 'Chamados abertos pelo app: responda em tempo real os clientes e profissionais.' },
   logs: { title: 'Falhas de notificação', subtitle: 'Falhas registradas no envio de notificações para dispositivos.' },
   activity: { title: 'Usuários online', subtitle: 'Conexões recentes identificadas pelo último registro de atividade.' },
   bugReports: { title: 'Relatórios de bugs', subtitle: 'Acompanhe problemas reportados pelos usuários.' },
@@ -708,6 +709,7 @@ function DashboardApp({ adminEmail, onSignOut, theme, onToggleTheme }: { adminEm
   const [data, setData] = useState<DashboardData>(emptyData);
   const [page, setPage] = useState<PageKey>('overview');
   const [search, setSearch] = useState('');
+  const supportPending = useSupportPending(supabase);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [loadError, setLoadError] = useState('');
@@ -2276,8 +2278,9 @@ function DashboardApp({ adminEmail, onSignOut, theme, onToggleTheme }: { adminEm
       case 'bugReports':
       case 'emails':
       case 'complaints':
-      case 'support':
         return renderUnavailable(page);
+      case 'support':
+        return <SupportPanel supabase={supabase} adminEmail={adminEmail} search={search} onSuccess={notifySuccess} onError={notifyError} />;
       case 'notifications': return renderNotifications();
       case 'admins': return <AdminAccountsPanel search={search} onSuccess={notifySuccess} onError={notifyError} />;
       case 'queries': return <QueriesPanel onSuccess={notifySuccess} onError={notifyError} />;
@@ -2309,6 +2312,7 @@ function DashboardApp({ adminEmail, onSignOut, theme, onToggleTheme }: { adminEm
                   <Icon name={item.icon} size={19} />
                   <span>{item.label}</span>
                   {item.key === 'requests' && data.requests.length > 0 && <small>{data.requests.length}</small>}
+                  {item.key === 'support' && supportPending > 0 && <small className="nav-alert">{supportPending}</small>}
                 </button>
               ))}
             </div>
