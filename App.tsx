@@ -3,6 +3,7 @@ import { createClient, type Session } from '@supabase/supabase-js';
 import logoWhite from './assets/logo-white.png';
 import './Dashboard.css';
 import { SupportPanel, useSupportPending } from './SupportPanel';
+import { AssistantUsageCard, BroadcastPanel, PushFailuresPanel } from './AdminNotifications';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim();
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
@@ -2156,35 +2157,14 @@ function DashboardApp({ adminEmail, onSignOut, theme, onToggleTheme }: { adminEm
   }
 
   function renderLogs() {
-    const visibleLogs = data.pushLogs.filter((log) =>
-      matches(log.titulo, log.conteudo, log.push_erro, log.push_status, userById.get(log.fk_usuario)?.nome)
-    );
     return (
-      <section className="panel data-panel">
-        <PanelHeading eyebrow="DISPOSITIVOS" title="Falhas de notificação" />
-        <InlineNotice>
-          Esta lista usa os campos <code>push_erro</code> e <code>push_status</code> da tabela <code>notificacoes</code>. Logs gerais de erros do aplicativo não estão no schema enviado.
-        </InlineNotice>
-        {visibleLogs.length ? (
-          <div className="table-wrap">
-            <table>
-              <thead><tr><th>Notificação</th><th>Usuário</th><th>Erro</th><th>Tentativas</th><th>Data</th></tr></thead>
-              <tbody>
-                {visibleLogs.map((log) => (
-                  <tr key={log.id_notificacao}>
-                    <td><b>{log.titulo}</b><small>ID #{log.id_notificacao} · {log.push_status}</small></td>
-                    <td>{userById.get(log.fk_usuario)?.nome ?? `#${log.fk_usuario}`}</td>
-                    <td className="error-cell">{log.push_erro ?? log.conteudo ?? 'Sem detalhes'}</td>
-                    <td>{log.push_tentativas}</td>
-                    <td>{dateTime(log.data_criacao)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : emptyState('Nenhuma falha registrada', 'Notificações com erro de envio aparecerão aqui.')}
-        <TableFooter count={visibleLogs.length} label="falhas de envio" />
-      </section>
+      <PushFailuresPanel
+        supabase={supabase}
+        userName={(id) => userById.get(id)?.nome ?? undefined}
+        search={search}
+        onSuccess={notifySuccess}
+        onError={notifyError}
+      />
     );
   }
 
@@ -2231,32 +2211,43 @@ function DashboardApp({ adminEmail, onSignOut, theme, onToggleTheme }: { adminEm
     );
   }
 
-  function renderNotifications() {
+  function renderEmails() {
+    const supportEmail = 'equipe.consertaja@gmail.com';
+    const gmailUrl = `https://mail.google.com/mail/u/?authuser=${encodeURIComponent(supportEmail)}`;
+    const copyEmail = async () => {
+      try {
+        await navigator.clipboard.writeText(supportEmail);
+        notifySuccess('E-mail copiado.');
+      } catch {
+        notifyError('Não foi possível copiar o e-mail.');
+      }
+    };
+
     return (
-      <section className="panel data-panel broadcast-panel">
-        <PanelHeading eyebrow="COMUNICAÇÃO" title="Preparar aviso geral" />
-        <InlineNotice>
-          O schema possui registros de notificações push por usuário, mas não define um fluxo de campanhas gerais. Esta interface é apenas visual e não envia notificações.
-        </InlineNotice>
-        <div className="broadcast-form">
-          <div className="form-grid">
-            <label className="form-field">Título<input disabled placeholder="Ex.: Manutenção programada" /></label>
-            <label className="form-field">Destinatários
-              <select disabled defaultValue="all">
-                <option value="all">Todos os usuários</option>
-                <option value="clients">Clientes</option>
-                <option value="professionals">Profissionais</option>
-              </select>
-            </label>
-          </div>
-          <label className="form-field">Mensagem<textarea disabled rows={5} placeholder="Digite o conteúdo do aviso..." /></label>
+      <section className="panel unavailable-panel">
+        <span className="unavailable-icon"><Icon name="mail" size={25} /></span>
+        <span className="eyebrow">E-MAIL DO SUPORTE</span>
+        <h2>{supportEmail}</h2>
+        <p>
+          É para este endereço que o app envia os contatos por e-mail (tela Fale Conosco). As mensagens ficam na caixa
+          do Gmail da equipe: abra por aqui com a conta da equipe conectada no navegador.
+        </p>
+        <div className="emails-actions">
+          <a className="primary-button" href={gmailUrl} target="_blank" rel="noreferrer">
+            <Icon name="mail" size={15} /> Abrir caixa de entrada
+          </a>
+          <button type="button" className="secondary-button" onClick={copyEmail}>Copiar endereço</button>
         </div>
-        <div className="broadcast-actions">
-          <span><Icon name="bell" size={17} /> Envio desativado até a integração com o serviço de notificações.</span>
-          <button className="primary-button" type="button" disabled><Icon name="bell" size={16} /> Enviar aviso</button>
+        <div className="schema-hint">
+          <b>Dica</b>
+          <span>Os e-mails enviados pelo app chegam com o assunto começando por "[ConsertaJá]". Para conversas em tempo real com clientes e profissionais, use o menu Suporte.</span>
         </div>
       </section>
     );
+  }
+
+  function renderNotifications() {
+    return <BroadcastPanel supabase={supabase} onSuccess={notifySuccess} onError={notifyError} />;
   }
 
   function renderCurrentPage() {
@@ -2275,12 +2266,17 @@ function DashboardApp({ adminEmail, onSignOut, theme, onToggleTheme }: { adminEm
       case 'posts': return renderPosts();
       case 'activity': return renderActivity();
       case 'logs': return renderLogs();
+      case 'emails': return renderEmails();
       case 'bugReports':
-      case 'emails':
       case 'complaints':
         return renderUnavailable(page);
       case 'support':
-        return <SupportPanel supabase={supabase} adminEmail={adminEmail} search={search} onSuccess={notifySuccess} onError={notifyError} />;
+        return (
+          <>
+            <AssistantUsageCard supabase={supabase} onSuccess={notifySuccess} onError={notifyError} />
+            <SupportPanel supabase={supabase} adminEmail={adminEmail} search={search} onSuccess={notifySuccess} onError={notifyError} />
+          </>
+        );
       case 'notifications': return renderNotifications();
       case 'admins': return <AdminAccountsPanel search={search} onSuccess={notifySuccess} onError={notifyError} />;
       case 'queries': return <QueriesPanel onSuccess={notifySuccess} onError={notifyError} />;

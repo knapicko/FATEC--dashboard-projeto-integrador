@@ -171,7 +171,8 @@ export function SupportPanel({
       .from('suporte_mensagens')
       .select('*')
       .eq('fk_atendimento', id)
-      .order('criado_em', { ascending: true });
+      .order('criado_em', { ascending: true })
+      .order('id_mensagem', { ascending: true });
     setLoadingMessages(false);
     if (error) {
       reportError(error);

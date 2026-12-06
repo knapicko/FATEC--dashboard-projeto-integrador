@@ -744,3 +744,84 @@ tbody tr.is-selected td:first-child { box-shadow: inset 3px 0 var(--blue); }
   .support-compose-row { grid-template-columns: 1fr; }
 }
 .nav-item small.nav-alert { color: #fff; background: var(--red); }
+
+/* E-mails recebidos */
+.emails-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.emails-actions a.primary-button { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; }
+
+/* ===== Avisos gerais, falhas de push e uso da IA (AdminNotifications.tsx) ===== */
+.adm-stack { display: grid; gap: 16px; }
+.adm-setup { display: grid; gap: 5px; margin-top: 12px; padding: 14px 16px; border: 1px solid #fde2b8; border-radius: 12px; background: #fff8ec; color: #8a5a14; font-size: 11px; line-height: 1.6; }
+.adm-setup code { padding: 1px 5px; border-radius: 5px; background: rgba(0,0,0,.06); }
+.adm-empty { padding: 34px 10px; color: var(--muted); font-size: 11px; text-align: center; }
+
+.adm-usage { margin-bottom: 16px; }
+.adm-usage-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.adm-usage-head h3 { margin: 6px 0 0; color: var(--navy); font-family: Outfit, Inter, sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -.025em; }
+.adm-usage-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.adm-meters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 16px; }
+.adm-meter small { display: block; margin-top: 6px; color: #94a3b8; font-size: 10px; }
+.adm-meter-label { display: flex; justify-content: space-between; margin-bottom: 7px; color: var(--muted); font-size: 11px; }
+.adm-meter-label b { color: var(--navy); }
+.adm-bar { height: 9px; overflow: hidden; border-radius: 999px; background: #edf2f7; }
+.adm-bar i { display: block; height: 100%; border-radius: inherit; transition: width .4s ease; }
+.adm-bar i.ok { background: var(--blue); }
+.adm-bar i.warn { background: #f5a524; }
+.adm-bar i.danger { background: var(--red); }
+.adm-usage-details { display: grid; gap: 14px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.adm-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.adm-chips span { padding: 6px 10px; border-radius: 999px; background: var(--blue-pale); color: #31536f; font-size: 10.5px; }
+.adm-chips span.bad { background: #fff0f2; color: #c2334a; }
+.adm-days { display: flex; align-items: flex-end; gap: 10px; height: 92px; padding: 0 2px; }
+.adm-day { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; }
+.adm-day i { width: 100%; max-width: 34px; border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, var(--blue), var(--blue-dark)); }
+.adm-day small { color: #94a3b8; font-size: 9.5px; }
+.adm-errors { display: grid; gap: 4px; padding: 11px 13px; border-radius: 10px; background: #fff6f7; color: #a5303f; font-size: 10.5px; line-height: 1.5; }
+.adm-usage-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 10.5px; line-height: 1.6; }
+.adm-usage-foot span { flex: 1 1 320px; }
+.adm-usage-foot a { color: var(--blue-dark); font-weight: 600; }
+.adm-limits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.adm-limits-actions { display: flex; grid-column: 1 / -1; justify-content: flex-end; gap: 8px; }
+
+.adm-broadcast { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 22px; }
+.adm-broadcast-form { display: grid; gap: 14px; }
+.adm-broadcast-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; }
+.adm-broadcast-actions span { display: grid; flex: 1 1 220px; gap: 2px; color: var(--muted); font-size: 11px; }
+.adm-broadcast-actions span small { color: #a3b1bf; font-size: 10px; }
+.adm-phone { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 22px; background: linear-gradient(160deg, #0b1f36, #17406a); }
+.adm-phone-label { color: rgba(255,255,255,.65); font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.adm-push { padding: 12px 13px; border-radius: 14px; background: rgba(255,255,255,.94); color: var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.adm-push-app { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; color: #64748b; font-size: 9.5px; }
+.adm-push-app i { width: 14px; height: 14px; border-radius: 4px; background: var(--blue); }
+.adm-push b { display: block; font-size: 12px; overflow-wrap: anywhere; }
+.adm-push p { margin: 3px 0 0; color: #475569; font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; white-space: pre-wrap; }
+
+.adm-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+.adm-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.adm-tabs button { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer; }
+.adm-tabs button small { margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: rgba(100,116,139,.12); font-size: 9.5px; }
+.adm-tabs button.active { border-color: var(--blue-dark); background: var(--blue-dark); color: #fff; }
+.adm-tabs button.active small { background: rgba(255,255,255,.25); }
+.adm-pill { display: inline-block; padding: 4px 9px; border-radius: 999px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.adm-pill.falhas { background: #fff0f2; color: #c2334a; }
+.adm-pill.travadas { background: #fff7e6; color: #a35f00; }
+.adm-pill.sem_dispositivo { background: #eef2f7; color: #52657a; }
+
+@media (max-width: 900px) {
+  .adm-broadcast { grid-template-columns: 1fr; }
+  .adm-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .adm-meters, .adm-limits { grid-template-columns: 1fr; }
+}
+
+:root[data-theme='dark'] .adm-usage-head h3,
+:root[data-theme='dark'] .adm-meter-label b { color: #e2e8f0; }
+:root[data-theme='dark'] .adm-bar { background: rgba(255,255,255,.08); }
+:root[data-theme='dark'] .adm-chips span { background: rgba(29,177,246,.12); color: #b9dcf3; }
+:root[data-theme='dark'] .adm-chips span.bad,
+:root[data-theme='dark'] .adm-errors,
+:root[data-theme='dark'] .adm-pill.falhas { background: rgba(239,89,109,.14); color: #ff9aa9; }
+:root[data-theme='dark'] .adm-pill.travadas { background: rgba(245,165,36,.14); color: #ffc46b; }
+:root[data-theme='dark'] .adm-pill.sem_dispositivo { background: rgba(255,255,255,.08); color: #b7c4d3; }
+:root[data-theme='dark'] .adm-setup { border-color: rgba(245,165,36,.3); background: rgba(245,165,36,.08); color: #ffd28a; }
+:root[data-theme='dark'] .adm-tabs button { border-color: rgba(255,255,255,.12); }
+:root[data-theme='dark'] .adm-usage-details { border-top-color: rgba(255,255,255,.08); }
