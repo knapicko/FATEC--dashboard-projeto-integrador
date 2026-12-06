@@ -3,3 +3,12 @@ dist/
 .env*
 !.env.example
 .claude/
+
+# Arquivos internos: nunca enviar ao GitHub
+*.sql
+supabase/.temp/
+*.pem
+*.key
+*.p12
+service-account*.json
+*-credentials*.json
